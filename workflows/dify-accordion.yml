@@ -1,0 +1,1502 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: RAG Accordion Pipeline
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: kurokobo/file_tools:0.0.2@8bde7b4d2c30cf22e8f6ce851572af244f7a5776addab94330b820dc2160726c
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: ldxhub-io/ldxhub:0.0.14@a9019aad9b4f53d3f01c39dd83a8a709f759f3981cc9d7edf5f1001315753cef
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 50
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1777188786146-source-17771889032750-target
+      selected: false
+      source: '1777188786146'
+      sourceHandle: source
+      target: '17771889032750'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: tool
+      id: 17771889032750-source-17771889555240-target
+      selected: false
+      source: '17771889032750'
+      sourceHandle: source
+      target: '17771889555240'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1776892672835-source-1777185994437-target
+      source: '1776892672835'
+      sourceHandle: source
+      target: '1777185994437'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1777185994437-source-1777186242688-target
+      source: '1777185994437'
+      sourceHandle: source
+      target: '1777186242688'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: tool
+      id: 1777186242688-source-1777115866675-target
+      source: '1777186242688'
+      sourceHandle: source
+      target: '1777115866675'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1777115866675-source-1777188786146-target
+      source: '1777115866675'
+      sourceHandle: source
+      target: '1777188786146'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 17771889555240-source-17798794985680-target
+      selected: false
+      source: '17771889555240'
+      sourceHandle: source
+      target: '17798794985680'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 17798794985680-source-17798795397440-target
+      selected: false
+      source: '17798794985680'
+      sourceHandle: source
+      target: '17798795397440'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: end
+      id: 17798795397440-source-1776901555814-target
+      selected: false
+      source: '17798795397440'
+      sourceHandle: source
+      target: '1776901555814'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: User Input
+        type: start
+        variables:
+        - allowed_file_extensions:
+          - .jsonl
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          default: ''
+          hint: ''
+          label: document_file
+          options: []
+          placeholder: ''
+          required: true
+          type: file
+          variable: document_file
+      height: 109
+      id: '1776892672835'
+      position:
+        x: 0
+        y: 13.000000000000004
+      positionAbsolute:
+        x: 0
+        y: 13.000000000000004
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '17798795397440'
+          - files
+          value_type: array[file]
+          variable: facts_file
+        - value_selector:
+          - '17798794985680'
+          - fact_count
+          value_type: number
+          variable: fact_count
+        selected: false
+        title: Output
+        type: end
+      height: 114
+      id: '1776901555814'
+      position:
+        x: 3078
+        y: 171.33333333333326
+      positionAbsolute:
+        x: 3078
+        y: 171.33333333333326
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: The JSONL file containing input records to process
+            ja_JP: 処理対象の入力レコードを含むJSONLファイル
+            pt_BR: O arquivo JSONL com os registros de entrada a processar
+            zh_Hans: 包含待处理输入记录的 JSONL 文件
+          label:
+            en_US: JSONL file
+            ja_JP: JSONLファイル
+            pt_BR: Arquivo JSONL
+            zh_Hans: JSONL 文件
+          llm_description: The JSONL file containing input records, one JSON object per line
+          max: null
+          min: null
+          name: file
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: AI model to use for extraction
+            ja_JP: 抽出に使用するAIモデル
+            pt_BR: Modelo de IA para extração
+            zh_Hans: 用于抽取的 AI 模型
+          label:
+            en_US: Model
+            ja_JP: モデル
+            pt_BR: Modelo
+            zh_Hans: 模型
+          llm_description: The AI model identifier to use for structured extraction
+          max: null
+          min: null
+          name: model
+          options:
+          - icon: ''
+            label:
+              en_US: OpenAI GPT-5.4
+              ja_JP: OpenAI GPT-5.4
+              pt_BR: OpenAI GPT-5.4
+              zh_Hans: OpenAI GPT-5.4
+            value: openai/gpt-5.4
+          - icon: ''
+            label:
+              en_US: OpenAI GPT-5.4 mini
+              ja_JP: OpenAI GPT-5.4 mini
+              pt_BR: OpenAI GPT-5.4 mini
+              zh_Hans: OpenAI GPT-5.4 mini
+            value: openai/gpt-5.4-mini
+          - icon: ''
+            label:
+              en_US: Azure OpenAI GPT-5.4
+              ja_JP: Azure OpenAI GPT-5.4
+              pt_BR: Azure OpenAI GPT-5.4
+              zh_Hans: Azure OpenAI GPT-5.4
+            value: azure/gpt-5.4
+          - icon: ''
+            label:
+              en_US: Azure OpenAI GPT-5.4 mini
+              ja_JP: Azure OpenAI GPT-5.4 mini
+              pt_BR: Azure OpenAI GPT-5.4 mini
+              zh_Hans: Azure OpenAI GPT-5.4 mini
+            value: azure/gpt-5.4-mini
+          - icon: ''
+            label:
+              en_US: Google Gemini 3.1 Pro Preview
+              ja_JP: Google Gemini 3.1 Pro Preview
+              pt_BR: Google Gemini 3.1 Pro Preview
+              zh_Hans: Google Gemini 3.1 Pro Preview
+            value: google/gemini-3.1-pro-preview
+          - icon: ''
+            label:
+              en_US: Google Gemini 3 Flash Preview
+              ja_JP: Google Gemini 3 Flash Preview
+              pt_BR: Google Gemini 3 Flash Preview
+              zh_Hans: Google Gemini 3 Flash Preview
+            value: google/gemini-3-flash-preview
+          - icon: ''
+            label:
+              en_US: Claude Sonnet 4.6
+              ja_JP: Claude Sonnet 4.6
+              pt_BR: Claude Sonnet 4.6
+              zh_Hans: Claude Sonnet 4.6
+            value: anthropic/claude-sonnet-4-6
+          - icon: ''
+            label:
+              en_US: Amazon Nova 2 Lite (Bedrock)
+              ja_JP: Amazon Nova 2 Lite (Bedrock)
+              pt_BR: Amazon Nova 2 Lite (Bedrock)
+              zh_Hans: Amazon Nova 2 Lite (Bedrock)
+            value: bedrock/global.amazon.nova-2-lite-v1:0
+          - icon: ''
+            label:
+              en_US: xAI Grok 4.20 (Non-Reasoning)
+              ja_JP: xAI Grok 4.20 (Non-Reasoning)
+              pt_BR: xAI Grok 4.20 (Non-Reasoning)
+              zh_Hans: xAI Grok 4.20 (Non-Reasoning)
+            value: xai/grok-4.20-non-reasoning
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: Instructions describing what to extract from each input record
+            ja_JP: 各入力レコードから何を抽出するかを記述した指示文
+            pt_BR: Instruções descrevendo o que extrair de cada registro de entrada
+            zh_Hans: 描述需要从每条输入记录中抽取什么信息的指令
+          label:
+            en_US: System prompt
+            ja_JP: システムプロンプト
+            pt_BR: Prompt de sistema
+            zh_Hans: 系统提示词
+          llm_description: System prompt that describes the extraction task. Tells the model what to extract from each input record.
+          max: null
+          min: null
+          name: system_prompt
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: Example JSON object showing the desired output structure (will be parsed as JSON)
+            ja_JP: 期待する出力構造を示すJSONオブジェクトの例 (JSONとしてパースされます)
+            pt_BR: Objeto JSON de exemplo mostrando a estrutura de saída desejada (será interpretado como JSON)
+            zh_Hans: 展示期望输出结构的 JSON 对象示例(将被解析为 JSON)
+          label:
+            en_US: Example output (JSON)
+            ja_JP: 出力例(JSON)
+            pt_BR: Exemplo de saída (JSON)
+            zh_Hans: 示例输出(JSON)
+          llm_description: A JSON object literal showing the desired output structure with example values. Must be valid JSON.
+          max: null
+          min: null
+          name: example_output
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: If specified, the tool returns immediately after submitting the job. Completion will be notified via POST to this URL. Useful for long-running jobs that exceed Dify's timeout.
+            ja_JP: 指定すると、ジョブ投入後すぐに制御を返します。完了時にこのURLへPOSTで通知されます。Difyのタイムアウトを超える長時間ジョブに有用です。
+            pt_BR: Se especificado, a ferramenta retorna imediatamente após submeter o job. A conclusão será notificada via POST para esta URL. Útil para jobs longos que excedem o timeout do Dify.
+            zh_Hans: 如果指定此 URL,工具将在提交任务后立即返回。完成后通过 POST 通知该 URL。适用于超过 Dify 超时的长时间任务。
+          label:
+            en_US: Webhook URL (async mode)
+            ja_JP: Webhook URL(非同期モード)
+            pt_BR: URL de Webhook (modo assíncrono)
+            zh_Hans: Webhook URL(异步模式)
+          llm_description: Optional webhook URL for async mode. If set, the tool returns immediately and LDX hub will POST the result to this URL on completion.
+          max: null
+          min: null
+          name: webhook_url
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: Optional secret for HMAC-SHA256 signature verification of webhook payloads
+            ja_JP: Webhookペイロードの HMAC-SHA256 署名検証用の任意シークレット
+            pt_BR: Segredo opcional para verificação de assinatura HMAC-SHA256 das cargas do Webhook
+            zh_Hans: 用于 HMAC-SHA256 验证 Webhook 载荷签名的可选密钥
+          label:
+            en_US: Webhook secret (optional)
+            ja_JP: Webhookシークレット(オプション)
+            pt_BR: Segredo do Webhook (opcional)
+            zh_Hans: Webhook 密钥(可选)
+          llm_description: Optional secret used by LDX hub to sign webhook payloads with HMAC-SHA256 (X-LDXhub-Signature header)
+          max: null
+          min: null
+          name: webhook_secret
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: secret-input
+        params:
+          example_output: ''
+          file: ''
+          model: ''
+          system_prompt: ''
+          webhook_secret: ''
+          webhook_url: ''
+        plugin_id: ldxhub-io/ldxhub
+        plugin_unique_identifier: ldxhub-io/ldxhub:0.0.14@a9019aad9b4f53d3f01c39dd83a8a709f759f3981cc9d7edf5f1001315753cef
+        provider_icon: ''
+        provider_id: ldxhub-io/ldxhub/ldxhub
+        provider_name: ldxhub-io/ldxhub/ldxhub
+        provider_type: builtin
+        selected: false
+        title: 'STRUCTFLOW (Stage 1: segmenter)'
+        tool_configurations:
+          example_output:
+            type: mixed
+            value: "{\n  \"sections\": [\n    {\n      \"section_id\": 1,\n      \"section_title\": \"Try it in 60 seconds\",\n      \"section_content\": \"Get a free API key, then run two curl commands...\"\n    }\n  ]\n}"
+          file:
+            type: variable
+            value:
+            - '1777186242688'
+            - files
+          model:
+            type: constant
+            value: google/gemini-3.5-flash
+          system_prompt:
+            type: mixed
+            value: 'You are a Markdown segmenter.
+
+
+              Split the input Markdown text into sections using these rules:
+
+
+              - **Every line starting with `##` or `###` marks a section boundary**. Treat `##` (main sections) and `###` (subsections) **equally**: do not merge subsections back into their parent section.
+
+              - For each section, record: a sequential `section_id` (starting from 1), the heading text **without the leading `##` or `###` markers** as `section_title` (e.g., for `## Try it in 60 seconds`, set `section_title` to `Try it in 60 seconds`), and the body text from after the heading to the next heading as `section_content`.
+
+              - Ignore frontmatter (YAML between `---`) and the `#` h1 title.
+
+              - Include blockquotes (`>`) and code blocks in `section_content` as-is.
+
+
+              Example: given the input
+
+
+              ```
+
+              ## Section A
+
+              Intro text for A.
+
+              ### Subsection A1
+
+              Body of A1.
+
+              ### Subsection A2
+
+              Body of A2.
+
+              ## Section B
+
+              Body of B.
+
+              ```
+
+
+              the output must contain **4 sections** (A, A1, A2, B), not 2.
+
+
+              Return all sections in a `sections` array.'
+          webhook_secret:
+            type: mixed
+            value: null
+          webhook_url:
+            type: mixed
+            value: null
+        tool_description: AIモデルでJSONLファイルから構造化JSONデータを抽出します。入力レコードを含むJSONLファイルをアップロードし、システムプロンプトと出力例で抽出スキーマを定義すると、構造化されたJSONLが返されます。
+        tool_label: StructFlow
+        tool_name: structflow
+        tool_node_version: '2'
+        tool_parameters: {}
+        type: tool
+      height: 218
+      id: '1777115866675'
+      position:
+        x: 1026
+        y: 0
+      positionAbsolute:
+        x: 1026
+        y: 0
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import urllib.request\nimport ssl\nimport json\n\ndef main(file_url: str) -> dict:\n    ctx = ssl.create_default_context()\n    ctx.check_hostname = False\n    ctx.verify_mode = ssl.CERT_NONE\n    # Disable cert verification because Dify's internal file URLs may serve content without standard certificates\n    \n    req = urllib.request.Request(\n        file_url,\n        headers={'User-Agent': 'Mozilla/5.0'}\n    )\n    \n    response = urllib.request.urlopen(req, timeout=30, context=ctx)\n    text = response.read().decode('utf-8')\n    \n    jsonl = json.dumps({\"text\": text}, ensure_ascii=False) + \"\\n\"\n    return {\"jsonl\": jsonl}"
+        code_language: python3
+        outputs:
+          jsonl:
+            children: null
+            type: string
+        selected: false
+        title: Wrap document as JSONL
+        type: code
+        variables:
+        - value_selector:
+          - '1776892672835'
+          - document_file
+          - url
+          value_type: file
+          variable: file_url
+      height: 52
+      id: '1777185994437'
+      position:
+        x: 342
+        y: 59.66666666666666
+      positionAbsolute:
+        x: 342
+        y: 59.66666666666666
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The content to save as a file. This can be plain text or base64 encoded binary data. Choose the appropriate format in the "format" parameter.
+            ja_JP: ファイルとして保存するコンテンツ。プレーンテキストまたは Base64 エンコードされたバイナリデータ。 "format" パラメータで適切な形式を選択する。
+            pt_BR: O conteúdo a ser salvo como arquivo. Pode ser texto simples ou dados binários codificados em Base64. Escolha o formato apropriado no parâmetro "format".
+            zh_Hans: 要保存为文件的内容。可以是纯文本或 Base64 编码的二进制数据。 在 "format" 参数中选择适当的格式。
+          label:
+            en_US: Content to save
+            ja_JP: Content to save
+            pt_BR: Content to save
+            zh_Hans: Content to save
+          llm_description: ''
+          max: null
+          min: null
+          name: content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: output.txt
+          form: llm
+          human_description:
+            en_US: The name of the file to save the content as. This should include the file extension (e.g., "output.txt").
+            ja_JP: 保存するファイル名。 ファイル拡張子を含める（例："output.txt"）。
+            pt_BR: O nome do arquivo para salvar o conteúdo. Deve incluir a extensão do arquivo (por exemplo, "output.txt").
+            zh_Hans: 保存内容的文件名。 应包含文件扩展名（例如："output.txt"）。
+          label:
+            en_US: File name to save as
+            ja_JP: File name to save as
+            pt_BR: File name to save as
+            zh_Hans: File name to save as
+          llm_description: ''
+          max: null
+          min: null
+          name: filename
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: The MIME type of the file. If not provided, it will be guessed from the file name.
+            ja_JP: ファイルの MIME タイプ。提供されない場合、ファイル名から推測される。
+            pt_BR: O tipo MIME do arquivo. Se não fornecido, será adivinhado a partir do nome do arquivo.
+            zh_Hans: 文件的 MIME 类型。如果未提供，将从文件名猜测。
+          label:
+            en_US: MIME type of the file
+            ja_JP: MIME type of the file
+            pt_BR: MIME type of the file
+            zh_Hans: MIME type of the file
+          llm_description: ''
+          max: null
+          min: null
+          name: mime_type
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: text
+          form: form
+          human_description:
+            en_US: The format of the content to save. Select "text" to save passed string content as is, or "base64" to save passed content after decoding it from base64.
+            ja_JP: コンテンツの形式。 渡された文字列コンテンツをそのまま保存する場合は "text" を選択し、 Base64 からデコードして保存する場合は "base64" を選択する。
+            pt_BR: O formato do conteúdo a ser salvo. Selecione "text" para salvar o conteúdo da string passada como está, ou "base64" para salvar o conteúdo passado após decodificá-lo do Base64.
+            zh_Hans: 要保存的内容格式。 选择 "text" 按原样保存传递的字符串内容， 或选择 "base64" 在从 Base64 解码后保存传递的内容。
+          label:
+            en_US: Format of the content
+            ja_JP: Format of the content
+            pt_BR: Format of the content
+            zh_Hans: Format of the content
+          llm_description: ''
+          max: null
+          min: null
+          name: format
+          options:
+          - icon: ''
+            label:
+              en_US: text
+              ja_JP: text
+              pt_BR: text
+              zh_Hans: text
+            value: text
+          - icon: ''
+            label:
+              en_US: base64
+              ja_JP: base64
+              pt_BR: base64
+              zh_Hans: base64
+            value: base64
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: The encoding to use when saving the file. This parameter is only used when the format is "text". Specify a valid Python encoding name (e.g., "utf-8", "shift_jis", "euc-jp"). Default is empty, which means "utf-8".
+            ja_JP: ファイルを保存する際に使用するエンコーディング。 このパラメータは、形式が "text" の場合にのみ使用される。 有効な Python エンコーディング名を指定する（例："utf-8"、"shift_jis"、"euc-jp"）。 デフォルトは空で、"utf-8" を意味する。
+            pt_BR: A codificação a ser usada ao salvar o arquivo. Este parâmetro é usado apenas quando o formato é "text". Especifique um nome de codificação Python válido (por exemplo, "utf-8", "shift_jis", "euc-jp"). O padrão é vazio, o que significa "utf-8".
+            zh_Hans: 保存文件时使用的编码。 此参数仅在格式为 "text" 时使用。 指定有效的 Python 编码名称（例如："utf-8"、"shift_jis"、"euc-jp"）。 默认值为空，表示 "utf-8"。
+          label:
+            en_US: Encoding
+            ja_JP: エンコーディング
+            pt_BR: Codificação
+            zh_Hans: 编码
+          llm_description: ''
+          max: null
+          min: null
+          name: encoding
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          content: ''
+          encoding: ''
+          filename: ''
+          format: ''
+          mime_type: ''
+        plugin_id: kurokobo/file_tools
+        plugin_unique_identifier: kurokobo/file_tools:0.0.2@8bde7b4d2c30cf22e8f6ce851572af244f7a5776addab94330b820dc2160726c
+        provider_icon: ''
+        provider_id: kurokobo/file_tools/file_tools
+        provider_name: kurokobo/file_tools/file_tools
+        provider_type: builtin
+        selected: false
+        title: Save document JSONL
+        tool_configurations:
+          format:
+            type: constant
+            value: text
+        tool_description: 入力テキストまたは Base64 エンコードされたバイナリデータを、指定されたファイル名と MIME タイプでファイルとして保存します。
+        tool_label: ファイルとして保存
+        tool_name: save_as_file
+        tool_node_version: '2'
+        tool_parameters:
+          content:
+            type: mixed
+            value: '{{#1777185994437.jsonl#}}'
+          encoding:
+            type: mixed
+            value: ''
+          filename:
+            type: mixed
+            value: document.jsonl
+          mime_type:
+            type: mixed
+            value: application/x-jsonlines
+        type: tool
+      height: 88
+      id: '1777186242688'
+      position:
+        x: 684
+        y: 50.33333333333333
+      positionAbsolute:
+        x: 684
+        y: 50.33333333333333
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import urllib.request\nimport ssl\nimport json\n\ndef main(files: list) -> dict:\n    file_url = files[0]['url']\n    \n    ctx = ssl.create_default_context()\n    ctx.check_hostname = False\n    ctx.verify_mode = ssl.CERT_NONE\n    # Disable cert verification because Dify's internal file URLs may serve content without standard certificates\n    \n    req = urllib.request.Request(\n        file_url,\n        headers={'User-Agent': 'Mozilla/5.0'}\n    )\n    response = urllib.request.urlopen(req, timeout=30, context=ctx)\n    raw = response.read().decode('utf-8')\n    \n    lines = [l for l in raw.split('\\n') if l.strip()]\n    records = [json.loads(l) for l in lines]\n    \n    data = records[0]\n    sections = data.get('sections', [])\n    \n    jsonl_lines = []\n    for section in sections:\n        section_title = section.get('section_title', '')\n        section_content = section.get('section_content', '')\n        combined_text = f\"Section: {section_title}\\n\\n{section_content}\"\n        jsonl_lines.append(json.dumps({\n            \"text\": combined_text\n        }, ensure_ascii=False))\n    \n    jsonl_content = '\\n'.join(jsonl_lines) + '\\n'\n    \n    return {\n        \"jsonl\": jsonl_content,\n        \"section_count\": len(sections)\n    }"
+        code_language: python3
+        outputs:
+          jsonl:
+            children: null
+            type: string
+          section_count:
+            children: null
+            type: number
+        selected: false
+        title: Flatten sections
+        type: code
+        variables:
+        - value_selector:
+          - '1777115866675'
+          - files
+          value_type: array[file]
+          variable: files
+      height: 52
+      id: '1777188786146'
+      position:
+        x: 1368
+        y: 119.33333333333331
+      positionAbsolute:
+        x: 1368
+        y: 119.33333333333331
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        isInIteration: false
+        isInLoop: false
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The content to save as a file. This can be plain text or base64 encoded binary data. Choose the appropriate format in the "format" parameter.
+            ja_JP: ファイルとして保存するコンテンツ。プレーンテキストまたは Base64 エンコードされたバイナリデータ。 "format" パラメータで適切な形式を選択する。
+            pt_BR: O conteúdo a ser salvo como arquivo. Pode ser texto simples ou dados binários codificados em Base64. Escolha o formato apropriado no parâmetro "format".
+            zh_Hans: 要保存为文件的内容。可以是纯文本或 Base64 编码的二进制数据。 在 "format" 参数中选择适当的格式。
+          label:
+            en_US: Content to save
+            ja_JP: Content to save
+            pt_BR: Content to save
+            zh_Hans: Content to save
+          llm_description: ''
+          max: null
+          min: null
+          name: content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: output.txt
+          form: llm
+          human_description:
+            en_US: The name of the file to save the content as. This should include the file extension (e.g., "output.txt").
+            ja_JP: 保存するファイル名。 ファイル拡張子を含める（例："output.txt"）。
+            pt_BR: O nome do arquivo para salvar o conteúdo. Deve incluir a extensão do arquivo (por exemplo, "output.txt").
+            zh_Hans: 保存内容的文件名。 应包含文件扩展名（例如："output.txt"）。
+          label:
+            en_US: File name to save as
+            ja_JP: File name to save as
+            pt_BR: File name to save as
+            zh_Hans: File name to save as
+          llm_description: ''
+          max: null
+          min: null
+          name: filename
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: The MIME type of the file. If not provided, it will be guessed from the file name.
+            ja_JP: ファイルの MIME タイプ。提供されない場合、ファイル名から推測される。
+            pt_BR: O tipo MIME do arquivo. Se não fornecido, será adivinhado a partir do nome do arquivo.
+            zh_Hans: 文件的 MIME 类型。如果未提供，将从文件名猜测。
+          label:
+            en_US: MIME type of the file
+            ja_JP: MIME type of the file
+            pt_BR: MIME type of the file
+            zh_Hans: MIME type of the file
+          llm_description: ''
+          max: null
+          min: null
+          name: mime_type
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: text
+          form: form
+          human_description:
+            en_US: The format of the content to save. Select "text" to save passed string content as is, or "base64" to save passed content after decoding it from base64.
+            ja_JP: コンテンツの形式。 渡された文字列コンテンツをそのまま保存する場合は "text" を選択し、 Base64 からデコードして保存する場合は "base64" を選択する。
+            pt_BR: O formato do conteúdo a ser salvo. Selecione "text" para salvar o conteúdo da string passada como está, ou "base64" para salvar o conteúdo passado após decodificá-lo do Base64.
+            zh_Hans: 要保存的内容格式。 选择 "text" 按原样保存传递的字符串内容， 或选择 "base64" 在从 Base64 解码后保存传递的内容。
+          label:
+            en_US: Format of the content
+            ja_JP: Format of the content
+            pt_BR: Format of the content
+            zh_Hans: Format of the content
+          llm_description: ''
+          max: null
+          min: null
+          name: format
+          options:
+          - icon: ''
+            label:
+              en_US: text
+              ja_JP: text
+              pt_BR: text
+              zh_Hans: text
+            value: text
+          - icon: ''
+            label:
+              en_US: base64
+              ja_JP: base64
+              pt_BR: base64
+              zh_Hans: base64
+            value: base64
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: The encoding to use when saving the file. This parameter is only used when the format is "text". Specify a valid Python encoding name (e.g., "utf-8", "shift_jis", "euc-jp"). Default is empty, which means "utf-8".
+            ja_JP: ファイルを保存する際に使用するエンコーディング。 このパラメータは、形式が "text" の場合にのみ使用される。 有効な Python エンコーディング名を指定する（例："utf-8"、"shift_jis"、"euc-jp"）。 デフォルトは空で、"utf-8" を意味する。
+            pt_BR: A codificação a ser usada ao salvar o arquivo. Este parâmetro é usado apenas quando o formato é "text". Especifique um nome de codificação Python válido (por exemplo, "utf-8", "shift_jis", "euc-jp"). O padrão é vazio, o que significa "utf-8".
+            zh_Hans: 保存文件时使用的编码。 此参数仅在格式为 "text" 时使用。 指定有效的 Python 编码名称（例如："utf-8"、"shift_jis"、"euc-jp"）。 默认值为空，表示 "utf-8"。
+          label:
+            en_US: Encoding
+            ja_JP: エンコーディング
+            pt_BR: Codificação
+            zh_Hans: 编码
+          llm_description: ''
+          max: null
+          min: null
+          name: encoding
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          content: ''
+          encoding: ''
+          filename: ''
+          format: ''
+          mime_type: ''
+        plugin_id: kurokobo/file_tools
+        plugin_unique_identifier: kurokobo/file_tools:0.0.2@8bde7b4d2c30cf22e8f6ce851572af244f7a5776addab94330b820dc2160726c
+        provider_icon: ''
+        provider_id: kurokobo/file_tools/file_tools
+        provider_name: kurokobo/file_tools/file_tools
+        provider_type: builtin
+        selected: false
+        title: Save sections JSONL
+        tool_configurations:
+          format:
+            type: constant
+            value: text
+        tool_description: 入力テキストまたは Base64 エンコードされたバイナリデータを、指定されたファイル名と MIME タイプでファイルとして保存します。
+        tool_label: ファイルとして保存
+        tool_name: save_as_file
+        tool_node_version: '2'
+        tool_parameters:
+          content:
+            type: mixed
+            value: '{{#1777188786146.jsonl#}}'
+          encoding:
+            type: mixed
+            value: ''
+          filename:
+            type: mixed
+            value: sections.jsonl
+          mime_type:
+            type: mixed
+            value: application/x-jsonlines
+        type: tool
+      height: 88
+      id: '17771889032750'
+      position:
+        x: 1710
+        y: 109.99999999999997
+      positionAbsolute:
+        x: 1710
+        y: 109.99999999999997
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        isInIteration: false
+        isInLoop: false
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: The JSONL file containing input records to process
+            ja_JP: 処理対象の入力レコードを含むJSONLファイル
+            pt_BR: O arquivo JSONL com os registros de entrada a processar
+            zh_Hans: 包含待处理输入记录的 JSONL 文件
+          label:
+            en_US: JSONL file
+            ja_JP: JSONLファイル
+            pt_BR: Arquivo JSONL
+            zh_Hans: JSONL 文件
+          llm_description: The JSONL file containing input records, one JSON object per line
+          max: null
+          min: null
+          name: file
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: AI model to use for extraction
+            ja_JP: 抽出に使用するAIモデル
+            pt_BR: Modelo de IA para extração
+            zh_Hans: 用于抽取的 AI 模型
+          label:
+            en_US: Model
+            ja_JP: モデル
+            pt_BR: Modelo
+            zh_Hans: 模型
+          llm_description: The AI model identifier to use for structured extraction
+          max: null
+          min: null
+          name: model
+          options:
+          - icon: ''
+            label:
+              en_US: OpenAI GPT-5.4
+              ja_JP: OpenAI GPT-5.4
+              pt_BR: OpenAI GPT-5.4
+              zh_Hans: OpenAI GPT-5.4
+            value: openai/gpt-5.4
+          - icon: ''
+            label:
+              en_US: OpenAI GPT-5.4 mini
+              ja_JP: OpenAI GPT-5.4 mini
+              pt_BR: OpenAI GPT-5.4 mini
+              zh_Hans: OpenAI GPT-5.4 mini
+            value: openai/gpt-5.4-mini
+          - icon: ''
+            label:
+              en_US: Azure OpenAI GPT-5.4
+              ja_JP: Azure OpenAI GPT-5.4
+              pt_BR: Azure OpenAI GPT-5.4
+              zh_Hans: Azure OpenAI GPT-5.4
+            value: azure/gpt-5.4
+          - icon: ''
+            label:
+              en_US: Azure OpenAI GPT-5.4 mini
+              ja_JP: Azure OpenAI GPT-5.4 mini
+              pt_BR: Azure OpenAI GPT-5.4 mini
+              zh_Hans: Azure OpenAI GPT-5.4 mini
+            value: azure/gpt-5.4-mini
+          - icon: ''
+            label:
+              en_US: Google Gemini 3.1 Pro Preview
+              ja_JP: Google Gemini 3.1 Pro Preview
+              pt_BR: Google Gemini 3.1 Pro Preview
+              zh_Hans: Google Gemini 3.1 Pro Preview
+            value: google/gemini-3.1-pro-preview
+          - icon: ''
+            label:
+              en_US: Google Gemini 3 Flash Preview
+              ja_JP: Google Gemini 3 Flash Preview
+              pt_BR: Google Gemini 3 Flash Preview
+              zh_Hans: Google Gemini 3 Flash Preview
+            value: google/gemini-3-flash-preview
+          - icon: ''
+            label:
+              en_US: Claude Sonnet 4.6
+              ja_JP: Claude Sonnet 4.6
+              pt_BR: Claude Sonnet 4.6
+              zh_Hans: Claude Sonnet 4.6
+            value: anthropic/claude-sonnet-4-6
+          - icon: ''
+            label:
+              en_US: Amazon Nova 2 Lite (Bedrock)
+              ja_JP: Amazon Nova 2 Lite (Bedrock)
+              pt_BR: Amazon Nova 2 Lite (Bedrock)
+              zh_Hans: Amazon Nova 2 Lite (Bedrock)
+            value: bedrock/global.amazon.nova-2-lite-v1:0
+          - icon: ''
+            label:
+              en_US: xAI Grok 4.20 (Non-Reasoning)
+              ja_JP: xAI Grok 4.20 (Non-Reasoning)
+              pt_BR: xAI Grok 4.20 (Non-Reasoning)
+              zh_Hans: xAI Grok 4.20 (Non-Reasoning)
+            value: xai/grok-4.20-non-reasoning
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: Instructions describing what to extract from each input record
+            ja_JP: 各入力レコードから何を抽出するかを記述した指示文
+            pt_BR: Instruções descrevendo o que extrair de cada registro de entrada
+            zh_Hans: 描述需要从每条输入记录中抽取什么信息的指令
+          label:
+            en_US: System prompt
+            ja_JP: システムプロンプト
+            pt_BR: Prompt de sistema
+            zh_Hans: 系统提示词
+          llm_description: System prompt that describes the extraction task. Tells the model what to extract from each input record.
+          max: null
+          min: null
+          name: system_prompt
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: Example JSON object showing the desired output structure (will be parsed as JSON)
+            ja_JP: 期待する出力構造を示すJSONオブジェクトの例 (JSONとしてパースされます)
+            pt_BR: Objeto JSON de exemplo mostrando a estrutura de saída desejada (será interpretado como JSON)
+            zh_Hans: 展示期望输出结构的 JSON 对象示例(将被解析为 JSON)
+          label:
+            en_US: Example output (JSON)
+            ja_JP: 出力例(JSON)
+            pt_BR: Exemplo de saída (JSON)
+            zh_Hans: 示例输出(JSON)
+          llm_description: A JSON object literal showing the desired output structure with example values. Must be valid JSON.
+          max: null
+          min: null
+          name: example_output
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: If specified, the tool returns immediately after submitting the job. Completion will be notified via POST to this URL. Useful for long-running jobs that exceed Dify's timeout.
+            ja_JP: 指定すると、ジョブ投入後すぐに制御を返します。完了時にこのURLへPOSTで通知されます。Difyのタイムアウトを超える長時間ジョブに有用です。
+            pt_BR: Se especificado, a ferramenta retorna imediatamente após submeter o job. A conclusão será notificada via POST para esta URL. Útil para jobs longos que excedem o timeout do Dify.
+            zh_Hans: 如果指定此 URL,工具将在提交任务后立即返回。完成后通过 POST 通知该 URL。适用于超过 Dify 超时的长时间任务。
+          label:
+            en_US: Webhook URL (async mode)
+            ja_JP: Webhook URL(非同期モード)
+            pt_BR: URL de Webhook (modo assíncrono)
+            zh_Hans: Webhook URL(异步模式)
+          llm_description: Optional webhook URL for async mode. If set, the tool returns immediately and LDX hub will POST the result to this URL on completion.
+          max: null
+          min: null
+          name: webhook_url
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: form
+          human_description:
+            en_US: Optional secret for HMAC-SHA256 signature verification of webhook payloads
+            ja_JP: Webhookペイロードの HMAC-SHA256 署名検証用の任意シークレット
+            pt_BR: Segredo opcional para verificação de assinatura HMAC-SHA256 das cargas do Webhook
+            zh_Hans: 用于 HMAC-SHA256 验证 Webhook 载荷签名的可选密钥
+          label:
+            en_US: Webhook secret (optional)
+            ja_JP: Webhookシークレット(オプション)
+            pt_BR: Segredo do Webhook (opcional)
+            zh_Hans: Webhook 密钥(可选)
+          llm_description: Optional secret used by LDX hub to sign webhook payloads with HMAC-SHA256 (X-LDXhub-Signature header)
+          max: null
+          min: null
+          name: webhook_secret
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: secret-input
+        params:
+          example_output: ''
+          file: ''
+          model: ''
+          system_prompt: ''
+          webhook_secret: ''
+          webhook_url: ''
+        plugin_id: ldxhub-io/ldxhub
+        plugin_unique_identifier: ldxhub-io/ldxhub:0.0.14@a9019aad9b4f53d3f01c39dd83a8a709f759f3981cc9d7edf5f1001315753cef
+        provider_icon: ''
+        provider_id: ldxhub-io/ldxhub/ldxhub
+        provider_name: ldxhub-io/ldxhub/ldxhub
+        provider_type: builtin
+        selected: false
+        title: 'STRUCTFLOW (Stage 2: extractor)'
+        tool_configurations:
+          example_output:
+            type: mixed
+            value: "{\n  \"facts\": [\n    {\n      \"question\": \"How do I authenticate API requests to LDX hub?\",\n      \"answer\": \"Send your API key in the Authorization header as a Bearer token: `Authorization: Bearer YOUR_API_KEY`. API keys are available after subscription via the Developer Portal.\",\n      \"category\": \"Authentication\",\n      \"keywords\": [\"authentication\", \"API key\", \"Bearer token\", \"Authorization header\"]\n    }\n  ]\n}"
+          file:
+            type: variable
+            value:
+            - '17771889032750'
+            - files
+          model:
+            type: constant
+            value: google/gemini-3.5-flash
+          system_prompt:
+            type: mixed
+            value: 'You are an expert technical writer creating FAQ entries from a section of API documentation.
+
+
+              The input is one section of the LDX hub developer portal, prefixed with "Section: <title>" followed by the section content.
+
+
+              Your task is to create 1 to 5 self-contained question-answer pairs (facts) that a developer reading this documentation might want to ask.
+
+
+              Rules:
+
+              - Both questions and answers must be in English.
+
+              - Each fact must be self-contained — the answer should make sense without needing to read other facts.
+
+              - Use natural, developer-friendly phrasing for questions (e.g., "How do I...?", "What is the default value of...?", "Which input formats are supported by...?").
+
+              - Preserve all technical identifiers exactly: API names (StructFlow, RefineLoop, RenderOCR, CastDoc, ExtractDoc), endpoint paths (`POST /files`), parameter names (`file_id`, `max_revisions`), enum values (`queued`, `completed`), and code snippets.
+
+              - **Generate service-specific facts when the section describes statuses, errors, or behaviors tied to specific services.** When the section text mentions specific service names (StructFlow, RefineLoop, RenderOCR, CastDoc, ExtractDoc) in connection with statuses, errors, or special behaviors, **create a fact framed from that service''s perspective, naming the service explicitly in both the question and answer**. (e.g., if the section says "for StructFlow, even if completed, check `summary.failed_count`", create a fact like "What does ''completed'' mean for a StructFlow job?" with an answer that includes the `summary.failed_count` check.)
+
+              - The "category" field should be the section title.
+
+              - "keywords" should be 3–7 short English terms (service names, parameters, concepts).
+
+              - Do not invent information not present in the section. If the section is too short or contains no extractable facts (e.g., a navigation link only), return an empty facts array.'
+          webhook_secret:
+            type: mixed
+            value: null
+          webhook_url:
+            type: mixed
+            value: null
+        tool_description: AIモデルでJSONLファイルから構造化JSONデータを抽出します。入力レコードを含むJSONLファイルをアップロードし、システムプロンプトと出力例で抽出スキーマを定義すると、構造化されたJSONLが返されます。
+        tool_label: StructFlow
+        tool_name: structflow
+        tool_node_version: '2'
+        tool_parameters: {}
+        type: tool
+      height: 218
+      id: '17771889555240'
+      position:
+        x: 2052
+        y: 59.66666666666666
+      positionAbsolute:
+        x: 2052
+        y: 59.66666666666666
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import urllib.request\nimport ssl\nimport json\n\ndef main(files: list) -> dict:\n    file_url = files[0]['url']\n    ctx = ssl.create_default_context()\n    ctx.check_hostname = False\n    ctx.verify_mode = ssl.CERT_NONE\n    # Disable cert verification because Dify's internal file URLs may serve content without standard certificates\n    req = urllib.request.Request(file_url, headers={'User-Agent': 'Mozilla/5.0'})\n    response = urllib.request.urlopen(req, timeout=30, context=ctx)\n    raw = response.read().decode('utf-8')\n    \n    lines = [l for l in raw.split('\\n') if l.strip()]\n    jsonl_lines = []\n    for line in lines:\n        record = json.loads(line)\n        for fact in record.get('facts', []):\n            jsonl_lines.append(json.dumps(fact, ensure_ascii=False))\n    \n    return {\n        \"jsonl\": '\\n'.join(jsonl_lines) + '\\n',\n        \"fact_count\": len(jsonl_lines)\n    }"
+        code_language: python3
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        outputs:
+          fact_count:
+            children: null
+            type: number
+          jsonl:
+            children: null
+            type: string
+        selected: false
+        title: Flatten facts
+        type: code
+        variables:
+        - value_selector:
+          - '17771889555240'
+          - files
+          value_type: array[file]
+          variable: files
+      height: 52
+      id: '17798794985680'
+      position:
+        x: 2394
+        y: 178.99999999999994
+      positionAbsolute:
+        x: 2394
+        y: 178.99999999999994
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The content to save as a file. This can be plain text or base64 encoded binary data. Choose the appropriate format in the "format" parameter.
+            ja_JP: ファイルとして保存するコンテンツ。プレーンテキストまたは Base64 エンコードされたバイナリデータ。 "format" パラメータで適切な形式を選択する。
+            pt_BR: O conteúdo a ser salvo como arquivo. Pode ser texto simples ou dados binários codificados em Base64. Escolha o formato apropriado no parâmetro "format".
+            zh_Hans: 要保存为文件的内容。可以是纯文本或 Base64 编码的二进制数据。 在 "format" 参数中选择适当的格式。
+          label:
+            en_US: Content to save
+            ja_JP: Content to save
+            pt_BR: Content to save
+            zh_Hans: Content to save
+          llm_description: ''
+          max: null
+          min: null
+          name: content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: output.txt
+          form: llm
+          human_description:
+            en_US: The name of the file to save the content as. This should include the file extension (e.g., "output.txt").
+            ja_JP: 保存するファイル名。 ファイル拡張子を含める（例："output.txt"）。
+            pt_BR: O nome do arquivo para salvar o conteúdo. Deve incluir a extensão do arquivo (por exemplo, "output.txt").
+            zh_Hans: 保存内容的文件名。 应包含文件扩展名（例如："output.txt"）。
+          label:
+            en_US: File name to save as
+            ja_JP: File name to save as
+            pt_BR: File name to save as
+            zh_Hans: File name to save as
+          llm_description: ''
+          max: null
+          min: null
+          name: filename
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: The MIME type of the file. If not provided, it will be guessed from the file name.
+            ja_JP: ファイルの MIME タイプ。提供されない場合、ファイル名から推測される。
+            pt_BR: O tipo MIME do arquivo. Se não fornecido, será adivinhado a partir do nome do arquivo.
+            zh_Hans: 文件的 MIME 类型。如果未提供，将从文件名猜测。
+          label:
+            en_US: MIME type of the file
+            ja_JP: MIME type of the file
+            pt_BR: MIME type of the file
+            zh_Hans: MIME type of the file
+          llm_description: ''
+          max: null
+          min: null
+          name: mime_type
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: text
+          form: form
+          human_description:
+            en_US: The format of the content to save. Select "text" to save passed string content as is, or "base64" to save passed content after decoding it from base64.
+            ja_JP: コンテンツの形式。 渡された文字列コンテンツをそのまま保存する場合は "text" を選択し、 Base64 からデコードして保存する場合は "base64" を選択する。
+            pt_BR: O formato do conteúdo a ser salvo. Selecione "text" para salvar o conteúdo da string passada como está, ou "base64" para salvar o conteúdo passado após decodificá-lo do Base64.
+            zh_Hans: 要保存的内容格式。 选择 "text" 按原样保存传递的字符串内容， 或选择 "base64" 在从 Base64 解码后保存传递的内容。
+          label:
+            en_US: Format of the content
+            ja_JP: Format of the content
+            pt_BR: Format of the content
+            zh_Hans: Format of the content
+          llm_description: ''
+          max: null
+          min: null
+          name: format
+          options:
+          - icon: ''
+            label:
+              en_US: text
+              ja_JP: text
+              pt_BR: text
+              zh_Hans: text
+            value: text
+          - icon: ''
+            label:
+              en_US: base64
+              ja_JP: base64
+              pt_BR: base64
+              zh_Hans: base64
+            value: base64
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: The encoding to use when saving the file. This parameter is only used when the format is "text". Specify a valid Python encoding name (e.g., "utf-8", "shift_jis", "euc-jp"). Default is empty, which means "utf-8".
+            ja_JP: ファイルを保存する際に使用するエンコーディング。 このパラメータは、形式が "text" の場合にのみ使用される。 有効な Python エンコーディング名を指定する（例："utf-8"、"shift_jis"、"euc-jp"）。 デフォルトは空で、"utf-8" を意味する。
+            pt_BR: A codificação a ser usada ao salvar o arquivo. Este parâmetro é usado apenas quando o formato é "text". Especifique um nome de codificação Python válido (por exemplo, "utf-8", "shift_jis", "euc-jp"). O padrão é vazio, o que significa "utf-8".
+            zh_Hans: 保存文件时使用的编码。 此参数仅在格式为 "text" 时使用。 指定有效的 Python 编码名称（例如："utf-8"、"shift_jis"、"euc-jp"）。 默认值为空，表示 "utf-8"。
+          label:
+            en_US: Encoding
+            ja_JP: エンコーディング
+            pt_BR: Codificação
+            zh_Hans: 编码
+          llm_description: ''
+          max: null
+          min: null
+          name: encoding
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          content: ''
+          encoding: ''
+          filename: ''
+          format: ''
+          mime_type: ''
+        plugin_id: kurokobo/file_tools
+        plugin_unique_identifier: kurokobo/file_tools:0.0.2@8bde7b4d2c30cf22e8f6ce851572af244f7a5776addab94330b820dc2160726c
+        provider_icon: ''
+        provider_id: kurokobo/file_tools/file_tools
+        provider_name: kurokobo/file_tools/file_tools
+        provider_type: builtin
+        selected: false
+        title: Save facts JSONL
+        tool_configurations:
+          format:
+            type: constant
+            value: text
+        tool_description: 入力テキストまたは Base64 エンコードされたバイナリデータを、指定されたファイル名と MIME タイプでファイルとして保存します。
+        tool_label: ファイルとして保存
+        tool_name: save_as_file
+        tool_node_version: '2'
+        tool_parameters:
+          content:
+            type: mixed
+            value: '{{#17798794985680.jsonl#}}'
+          encoding:
+            type: mixed
+            value: ''
+          filename:
+            type: mixed
+            value: facts.jsonl
+          mime_type:
+            type: mixed
+            value: application/x-jsonlines
+        type: tool
+      height: 88
+      id: '17798795397440'
+      position:
+        x: 2736
+        y: 169.6666666666666
+      positionAbsolute:
+        x: 2736
+        y: 169.6666666666666
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: 157.5
+      y: 118.5
+      zoom: 0.7
+  rag_pipeline_variables: []

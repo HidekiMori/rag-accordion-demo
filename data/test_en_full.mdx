@@ -1,0 +1,821 @@
+---
+sidebar_label: Introduction
+---
+
+> 🚧 *Portal docs are evolving — more APIs and guides coming soon.*
+
+# Welcome to LDX hub
+
+**LDX hub** is a document AI gateway — built on 5 years of production
+infrastructure and 100+ integrated AI vendors. Originally developed at
+[Kawamura International](https://ldxlab.io), a Tokyo-based language services
+company with 40 years of enterprise expertise.
+
+The APIs in this portal are ready-to-use endpoints that wrap the core LDX hub
+engine. No infrastructure setup required — bring your API key and start
+processing.
+
+---
+
+## Try it in 60 seconds
+
+Get a free API key, then run two `curl` commands — the second pipes the
+first's `job_id` and waits for the result.
+
+**1. Get your API key** — [Sign up free](/signup) and grab your API key from
+the dashboard. No credit card required, 25,000 credits included.
+
+**2. Submit and fetch** — extract `name`, `email`, and `intent` from a message:
+
+*Requires `jq` for parsing JSON in the shell. Install via your package manager (`brew`, `winget`, `apt`, etc.) — or just copy the `job_id` manually from the response.*
+
+```bash
+# Submit the job and capture the job_id
+JOB_ID=$(curl -s -X POST https://gw.ldxhub.io/structflow/jobs \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "google/gemini-3.5-flash",
+    "system_prompt": "Extract the customer name, email, and intent from the message.",
+    "example_output": {"name": "John Doe", "email": "john@example.com", "intent": "quote_request"},
+    "inputs": [
+      {"id": "1", "data": {"message": "Hi, I am Sarah Chen (sarah@acme.io). We need a quote for 50 seats."}}
+    ]
+  }' | jq -r .job_id)
+
+# Fetch the result — the server holds the connection until the job completes (up to 10s)
+curl "https://gw.ldxhub.io/structflow/jobs/$JOB_ID?wait=10" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+Returns clean, structured JSON:
+
+```json
+{
+  "status": "completed",
+  "results": [
+    {
+      "id": "1",
+      "status": "succeeded",
+      "output": {
+        "name": "Sarah Chen",
+        "email": "sarah@acme.io",
+        "intent": "Request a quote for 50 seats"
+      }
+    }
+  ]
+}
+```
+
+That's it. Two calls, piped — submit, then wait. The `wait=10` parameter
+holds the connection open for up to 10 seconds, so the result returns as
+soon as the job is done. For longer-running jobs, just call the same `GET`
+again — each call holds for another 10 seconds. Now try it with your own
+data, your own schema, your own scale.
+
+---
+
+## Built for scale, by design
+
+That same endpoint accepts thousands of inputs in a single call. Drop in 10,000 records — StructFlow runs them in parallel server-side and returns results when the job completes.
+
+```bash
+curl -X POST https://gw.ldxhub.io/structflow/jobs \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "google/gemini-3.5-flash",
+    "system_prompt": "Extract the customer name, email, and intent from the message.",
+    "example_output": {"name": "John Doe", "email": "john@example.com", "intent": "quote_request"},
+    "inputs": [
+      {"id": "1", "data": {"message": "Hi, I am Sarah Chen (sarah@acme.io). We need a quote for 50 seats."}},
+      {"id": "2", "data": {"message": "Hey — Mike from BetaCorp here, mike@beta.io. Can you send pricing?"}},
+      {"id": "3", "data": {"message": "Need to renew our contract. — Lisa Park, lisa@gamma.co"}}
+    ]
+  }'
+```
+
+For larger workloads, upload a JSONL file and pass `file_id` instead of `inputs`. No rate limit juggling, no client-side concurrency, no retries to write yourself. The async-first design is what makes this scale possible — every endpoint in LDX hub works the same way.
+
+---
+
+## What You Can Do Here
+
+| Service | What it does |
+|---|---|
+| **StructFlow** | Unstructured text → structured JSON |
+| **RefineLoop** | Machine translation → refined translation (XLIFF) |
+| **RenderOCR** | PDF / images → editable Office files (with OCR) |
+| **CastDoc** | Text-based PDF → editable Office files (no OCR) |
+| **ExtractDoc** | Documents → plain text (preprocessing for AI pipelines) |
+
+### StructFlow
+
+**Turn unstructured text into structured data. At scale.**
+
+Free-form text — medical records, contracts, reviews, HR notes — is everywhere. StructFlow takes
+that text, applies your schema and instructions, and returns clean, validated JSON. Fast. In
+parallel. With output structure guaranteed by Structured Outputs technology.
+
+- Works with any major AI engine (Claude, Gemini, GPT, Amazon Nova, Grok, and more)
+- Define your output schema from a single sample JSON line
+- Built for batch: drop a JSONL file, get a JSONL file back
+- 5 years of production-hardened parallel processing under the hood
+
+→ [Learn more about StructFlow](https://ldxlab.io/ldxhub/structflow)
+
+---
+
+### RefineLoop
+
+**Machine translation quality, refined until it converges.**
+
+RefineLoop takes MT output in XLIFF format and runs it through an AI review loop — checking for
+mistranslations, omissions, and additions across three axes. It keeps revising until the AI agrees
+with itself. That's the convergence.
+
+- Drops into any existing translation pipeline as a single XLIFF step
+- Compatible with XTM, memoQ, Trados, and other CAT tools
+- Revision history recorded in `alt-trans` tags — fully auditable
+- Powered by the same parallel processing engine as StructFlow
+
+→ [Learn more about RefineLoop](https://ldxlab.io/ldxhub/refineloop)
+
+---
+
+### RenderOCR
+
+**Scanned documents, converted to editable Office files — with layout intact.**
+
+PDFs and images sitting in your archive aren't searchable, editable, or pipeline-ready. RenderOCR
+runs high-fidelity OCR across your documents and returns Word, Excel, or PowerPoint files that
+preserve the original layout and formatting — not just raw text dumps.
+
+- Supports PDF, TIFF, JPEG, PNG, and BMP as input
+- Output to DOCX, XLSX, or PPTX — your choice
+- 120+ languages supported, including Japanese, Chinese, Korean, Arabic, and more
+- Powered by KI OCR, a battle-tested enterprise OCR engine
+
+---
+
+### CastDoc
+
+**PDF files, converted to editable Office formats — without OCR.**
+
+Already have a text-based PDF? CastDoc converts it directly to Word, Excel, or PowerPoint while
+preserving the original layout and formatting — no optical recognition required. Faster and more
+accurate than OCR for born-digital documents.
+
+- Input: text-based PDF (not scanned)
+- Output to DOCX, XLSX, or PPTX — your choice
+- Powered by KI Cast
+- Ideal for contracts, reports, and any PDF created from digital sources
+
+---
+
+### ExtractDoc
+
+**Documents to plain text — fast, deterministic, and pipeline-ready.**
+
+Need just the text from a document? ExtractDoc pulls plain text from PDFs and Office files in
+reading order, with no AI overhead and no layout assumptions. Designed as the entry point for
+StructFlow and other downstream AI pipelines.
+
+- Supports PDF, DOCX, XLSX, and PPTX as input
+- Output as plain text or as JSONL — directly compatible with StructFlow's `file_id` input
+- No AI billing, no language settings, no parameters to tune
+- Built to chain: pair with StructFlow for extraction, RefineLoop for translation review
+
+---
+
+## Getting Started
+
+[Sign up free](/signup) to get your API key instantly — no credit card required, 25,000 credits included. Then head to the [API Reference](/api) to explore all available endpoints, request/response formats, and authentication details.
+
+---
+
+## Credits & Pricing
+
+LDX hub uses a credit-based billing system. Credits are consumed based on the engine you choose
+and the volume of data processed.
+
+→ [Credits & Pricing](/credits-and-pricing)
+
+---
+
+## Use Anywhere
+
+LDX hub works as a backend for your existing tools:
+
+- **Dify** — [LDX hub plugin](https://marketplace.dify.ai/plugins/ldxhub-io/ldxhub)
+  brings StructFlow and RefineLoop into your Dify workflows
+- **n8n** — [n8n-nodes-ldxhub](https://www.npmjs.com/package/n8n-nodes-ldxhub)
+  exposes all 5 services in n8n automations
+- **Claude Desktop / MCP-compatible AI** — see [MCP Setup](/mcp-setup) below
+- **Direct API** — start with the [curl examples](#try-it-in-60-seconds) above
+
+---
+
+## Use with AI Assistants (MCP)
+
+LDX hub supports the [Model Context Protocol (MCP)](https://modelcontextprotocol.io), allowing you to use StructFlow, RefineLoop, RenderOCR, CastDoc, and ExtractDoc directly from AI assistants like Claude Desktop.
+
+→ [MCP Setup Guide](/mcp-setup)
+
+---
+
+# API Reference
+
+This section documents all public endpoints of the LDX hub API. The base URL is `https://gw.ldxhub.io`.
+
+## Authentication
+
+Send your API key in the `Authorization` header as a Bearer token.
+
+```
+Authorization: Bearer YOUR_API_KEY
+```
+
+Access keys are available after subscription via the Developer Portal.
+
+### Public endpoints (no authentication required)
+
+The following metadata endpoints are publicly accessible without authentication **when accessed via HTTP API**. They are designed for dynamic discovery in workflow tools (for example, n8n and Dify):
+
+- `GET /structflow/models`
+- `GET /refineloop/models`
+- `GET /renderocr/engines`
+- `GET /castdoc/engines`
+- `GET /extractdoc/engines`
+
+All operations via the MCP server require authentication, regardless of the HTTP API auth tier above.
+
+---
+
+## Asynchronous Processing
+
+All jobs in LDX hub are processed asynchronously. The general flow is:
+
+1. Upload a file if needed via `POST /files`
+2. Submit a job → receive a `job_id`
+3. Poll `GET /{service}/jobs/{job_id}` until `status` is `completed` or `failed`
+
+### Job Status
+
+| Status | Description |
+|--------|-------------|
+| `queued` | Job accepted and waiting to be processed |
+| `processing` | Job is currently being processed |
+| `completed` | Job finished successfully |
+| `failed` | Job failed before processing started |
+
+The recommended polling interval is 1–5 seconds. Results are retained for a limited period after completion (see `expires_at` on each job).
+
+---
+
+## Billing
+
+Usage is measured in credits. Each credit costs $0.0001. Credit consumption varies by service, AI engine, and data volume. See [LDX hub Pricing](https://gw.portal.ldxhub.io/credits-and-pricing) for details.
+
+---
+
+## Errors
+
+LDX hub returns standard HTTP status codes. Error responses use the following JSON shape:
+
+```json
+{
+  "code": "invalid_parameter",
+  "message": "Invalid or missing value for parameter: 'model'.",
+  "request_id": "glxrfa43c1zs7pxl7nmmhnytdf8hl4n5"
+}
+```
+
+Common error codes:
+
+| Status | Code | Meaning |
+|---|---|---|
+| 400 | `invalid_parameter` | Invalid request body or parameters |
+| 401 | `unauthorized` | Invalid or missing API key |
+| 404 | `resource_not_found` | Resource not found |
+| 412 | `precondition_failed` | `If-Unmodified-Since` condition was not met |
+| 416 | `invalid_range` | The specified byte range is invalid or out of bounds |
+| 429 | `rate_limit_exceeded` | Rate limit exceeded |
+| 500 | `internal_server_error` | Internal server error |
+
+In addition, jobs may complete with `status: failed` and a top-level `error` object describing the failure. StructFlow jobs may also have `status: completed` with some individual records marked `failed` — always check `summary.failed_count` and each `results[].status` to detect partial failures.
+
+---
+
+## Files
+
+Upload and manage files used as job inputs or outputs. Maximum file size: 200MB. Files expire after a period of time (typically 24 hours).
+
+### List uploaded files
+
+```
+GET /files
+```
+
+Returns a list of files uploaded by the authenticated user.
+
+**Response example:**
+
+```json
+{
+  "data": [
+    {
+      "file_id": "ako5rgx309ehwlbqprs8s2xxnsp0y85q",
+      "filename": "document.xlf",
+      "size": 78578,
+      "created_at": "2026-04-13T05:32:04Z",
+      "updated_at": "2026-04-13T05:32:04Z",
+      "expires_at": "2026-04-14T05:32:04Z"
+    }
+  ]
+}
+```
+
+### Upload a file
+
+```
+POST /files
+```
+
+Upload a file (e.g. XLIFF, PDF, JSONL) to use as input for a job. Accepts `multipart/form-data`. Returns a `file_id` that can be referenced when creating a job.
+
+For JSON-based chunk uploads (e.g. from MCP clients), use `POST /uploads` instead.
+
+**Request:** `multipart/form-data` with a `file` field containing the binary content.
+
+**Response:** `201 Created` with `FileInfo` (same shape as above).
+
+### Get file info
+
+```
+GET /files/{file_id}
+```
+
+Returns metadata for a specific file.
+
+### Download file content
+
+```
+GET /files/{file_id}/content
+```
+
+Downloads the binary content of a file. Supports `Range` and `If-Unmodified-Since` headers for partial content retrieval.
+
+---
+
+## Uploads (Chunked)
+
+Create upload sessions and send file data in Base64-encoded chunks. Use these endpoints from MCP clients or environments where `multipart/form-data` is not available.
+
+### Create an upload session
+
+```
+POST /uploads
+```
+
+Creates an empty file and returns a `file_id` to use for chunk uploads.
+
+**Request body:**
+
+```json
+{
+  "filename": "document.xlf"
+}
+```
+
+**Response:** `201 Created` with a `FileInfo` whose `size` is `0`.
+
+### Append a chunk to an upload
+
+```
+PUT /uploads/{file_id}
+```
+
+Appends a Base64-encoded chunk of data to an existing upload session. Repeat this request until all chunks have been sent. Each chunk must not exceed 5MB of the original (pre-encoded) data. The response reflects the current total file size after each chunk is appended.
+
+**Request body:**
+
+```json
+{
+  "data": "PD94bWwgdmVyc2lvbj0..."
+}
+```
+
+### Idempotency
+
+This endpoint is **not idempotent**. Calling it multiple times with the same chunk will append the data repeatedly, producing a corrupted file. If you are unsure whether a previous request succeeded (e.g. due to a network error), call `GET /files/{file_id}` first to check the current `size` before retrying. This is especially important for AI / MCP clients, where a runtime tool-validation error may still result in the underlying HTTP request being transmitted.
+
+---
+
+## StructFlow API
+
+StructFlow extracts structured JSON from unstructured text. Define your output schema with an `example_output` object and a `system_prompt`, then submit either inline `inputs` or a pre-uploaded JSONL `file_id`.
+
+### List available models
+
+```
+GET /structflow/models
+```
+
+Returns the list of AI models available for StructFlow. Public — no authentication required.
+
+**Response example:**
+
+```json
+{
+  "data": [
+    {
+      "id": "openai/gpt-5.5",
+      "display_name": "OpenAI GPT-5.5",
+      "description": "OpenAI's latest flagship model. Highest accuracy and reasoning for the most complex extraction tasks.",
+      "provider": "openai"
+    },
+    {
+      "id": "google/gemini-3.5-flash",
+      "display_name": "Google Gemini 3.5 Flash",
+      "description": "Google's mid-tier model. Higher accuracy than Gemini 3 Flash for nuanced extraction tasks.",
+      "provider": "google"
+    }
+  ]
+}
+```
+
+The full set includes models from OpenAI (`gpt-5.5`, `gpt-5.4`, `gpt-5.4-mini`), Azure OpenAI (`gpt-5.4`, `gpt-5.4-mini`), Google (`gemini-3.5-flash`, `gemini-3.1-pro-preview`, `gemini-3-flash-preview`), Anthropic (`claude-opus-4-7`, `claude-sonnet-4-6`), Amazon Bedrock (`nova-2-lite`), and xAI (`grok-4.3`, `grok-4.20-non-reasoning`).
+
+### Create a StructFlow job
+
+```
+POST /structflow/jobs
+```
+
+Enqueues an asynchronous structured extraction job. Returns `202 Accepted` immediately with a `job_id`.
+
+**Required parameters:**
+
+- `model` (string) — Model ID obtained from `GET /structflow/models`
+- `system_prompt` (string) — Instruction describing what to extract and how
+- `example_output` (object) — A JSON object showing the desired output structure with example values
+
+**Input modes (mutually exclusive — provide exactly one):**
+
+- `inputs` (array) — Inline list of input records. Each record has an `id` (string) and `data` (object). Use this for small batches or ad-hoc calls.
+- `file_id` (string) — File ID of a pre-uploaded JSONL file (one JSON record per line), obtained from `POST /files`. Use this for large batches or when the input is produced by another job. When `file_id` is used, results are returned as an `output_file_id` instead of inline `results`.
+
+**Request example (inline inputs):**
+
+```json
+{
+  "model": "google/gemini-3.5-flash",
+  "system_prompt": "Extract the customer name, email, and intent from the message.",
+  "example_output": {
+    "name": "John Doe",
+    "email": "john@example.com",
+    "intent": "quote_request"
+  },
+  "inputs": [
+    {
+      "id": "1",
+      "data": {
+        "message": "Hi, I am Sarah Chen (sarah@acme.io). We need a quote for 50 seats."
+      }
+    }
+  ]
+}
+```
+
+**Response example:**
+
+```json
+{
+  "job_id": "akn08oetutq9jrjk7rwgj6rfehd4kqk4",
+  "model": "google/gemini-3.5-flash",
+  "status": "queued",
+  "progress": 0,
+  "created_at": "2026-04-13T12:33:04Z",
+  "updated_at": "2026-04-13T12:33:04Z",
+  "expires_at": "2026-04-14T12:33:04Z"
+}
+```
+
+### Get StructFlow job status and results
+
+```
+GET /structflow/jobs/{job_id}
+```
+
+Returns the current status and full results of a job. Poll until `status` is `completed` or `failed`. Recommended polling interval: 1–5 seconds.
+
+**Completed job example (inline inputs):**
+
+```json
+{
+  "job_id": "akn08oetutq9jrjk7rwgj6rfehd4kqk4",
+  "model": "google/gemini-3.5-flash",
+  "status": "completed",
+  "progress": 100,
+  "summary": {
+    "total": 2,
+    "succeeded_count": 2,
+    "failed_count": 0
+  },
+  "results": [
+    {
+      "id": "1",
+      "status": "succeeded",
+      "output": {
+        "name": "Sarah Chen",
+        "email": "sarah@acme.io",
+        "intent": "quote_request"
+      }
+    }
+  ],
+  "usage": {
+    "total_input_characters": 140,
+    "processed_input_characters": 140,
+    "skipped_characters": 0,
+    "output_characters": 95,
+    "vector_bytes": 0
+  }
+}
+```
+
+When the job was submitted with `file_id`, the response contains `output_file_id` instead of inline `results`. Download the output JSONL via `GET /files/{output_file_id}/content`. Each line of the output file contains either the extracted JSON for a successful record, or an object with a reserved `$error` key for a failed record.
+
+### List StructFlow job history
+
+```
+GET /structflow/jobs
+```
+
+Returns a list of jobs for the authenticated user, ordered by creation date descending. Results do not include extracted output data — use `GET /structflow/jobs/{job_id}` for full results.
+
+---
+
+## RefineLoop API
+
+RefineLoop takes a machine-translated XLIFF file and refines it through an AI review loop, revising until the translation converges. Upload the XLIFF first via `POST /files`, then submit the `file_id` here.
+
+### List available models
+
+```
+GET /refineloop/models
+```
+
+Returns the list of AI models available for RefineLoop. Public — no authentication required. The available models are the same set as StructFlow.
+
+### Create a RefineLoop job
+
+```
+POST /refineloop/jobs
+```
+
+Enqueues an asynchronous XLIFF refinement job. Returns `202 Accepted` immediately with a `job_id`. When the job completes, download the refined XLIFF via `GET /files/{output_file_id}/content`.
+
+**Required parameters:**
+
+- `model` (string) — Model ID obtained from `GET /refineloop/models`
+- `file_id` (string) — File ID of the XLIFF file to process
+
+**Optional parameters:**
+
+- `exclude_numeric_segments` (boolean, default `false`) — If true, segments containing only numbers are skipped
+- `remove_hyphenation` (boolean, default `true`) — If true, hyphenation in source text is removed before processing
+- `max_revisions` (integer, 1–10, default `6`) — Maximum number of revision iterations per segment
+- `domain` (string) — Subject domain to guide the review (e.g. `"IR"`, `"medical"`, `"legal"`)
+- `note_language` (string) — Language code for AI-written revision notes (e.g. `"ja"`, `"en"`, `"ko"`). Defaults to the source language of the XLIFF.
+- `output_mode` (string: `"full"`, `"translations"`, `"none"`, default `"full"`) — Controls what is included in the output XLIFF
+- `custom_instructions` (string) — Additional instructions appended to the AI's base prompt
+
+**Request example:**
+
+```json
+{
+  "model": "google/gemini-3.5-flash",
+  "file_id": "ako5rgx309ehwlbqprs8s2xxnsp0y85q",
+  "max_revisions": 3,
+  "domain": "IR",
+  "note_language": "ja",
+  "output_mode": "full",
+  "custom_instructions": "Keep technical terms in the source language."
+}
+```
+
+### Get RefineLoop job status
+
+```
+GET /refineloop/jobs/{job_id}
+```
+
+Returns the current status of a RefineLoop job. When `status` is `completed`, use `output_file_id` to download the refined XLIFF. The output contains revision history in `alt-trans` tags with `origin="Rev[N]"` — fully auditable.
+
+### List RefineLoop job history
+
+```
+GET /refineloop/jobs
+```
+
+Returns a list of RefineLoop jobs for the authenticated user, ordered by creation date descending.
+
+---
+
+## RenderOCR API
+
+RenderOCR converts scanned PDFs and image files into editable Office documents (DOCX, XLSX, PPTX) while preserving the original layout. Supported input formats: PDF, TIFF, JPEG, PNG, BMP. The input format is automatically detected from the uploaded file.
+
+### List available engines
+
+```
+GET /renderocr/engines
+```
+
+Returns the list of OCR engines. Public — no authentication required.
+
+**Response example:**
+
+```json
+{
+  "data": [
+    {
+      "id": "ki/ocr",
+      "display_name": "KI OCR",
+      "provider": "ki",
+      "description": "High-fidelity OCR engine that preserves original document layout and formatting during conversion.",
+      "supported_conversions": [
+        { "from": "pdf", "to": "docx" }
+      ],
+      "supported_languages": [
+        { "code": "jpn", "display_name": "Japanese (jpn)" }
+      ]
+    }
+  ]
+}
+```
+
+### Create a RenderOCR job
+
+```
+POST /renderocr/jobs
+```
+
+Enqueues an asynchronous OCR conversion job.
+
+**Required parameters:**
+
+- `engine` (string) — Engine ID obtained from `GET /renderocr/engines`
+- `file_id` (string) — File ID of the input file
+- `languages` (array of strings) — Language codes for OCR recognition. Currently only the first language is used.
+- `output_format` (string: `"docx"`, `"xlsx"`, or `"pptx"`) — Output document format
+
+**Request example:**
+
+```json
+{
+  "engine": "ki/ocr",
+  "file_id": "ako5rgx309ehwlbqprs8s2xxnsp0y85q",
+  "languages": ["jpn"],
+  "output_format": "docx"
+}
+```
+
+### Get RenderOCR job status
+
+```
+GET /renderocr/jobs/{job_id}
+```
+
+Returns the current status. When `status` is `completed`, download the converted document via `GET /files/{output_file_id}/content`.
+
+### List RenderOCR job history
+
+```
+GET /renderocr/jobs
+```
+
+Returns the user's RenderOCR job history, ordered by creation date descending.
+
+---
+
+## CastDoc API
+
+CastDoc converts text-based (non-scanned) PDFs into editable Office documents without OCR. Faster and more accurate than OCR for born-digital documents.
+
+### List available engines
+
+```
+GET /castdoc/engines
+```
+
+Returns the list of CastDoc engines. Public — no authentication required.
+
+The `ki/cast` engine supports conversion from PDF to DOCX, XLSX, and PPTX.
+
+### Create a CastDoc job
+
+```
+POST /castdoc/jobs
+```
+
+Enqueues an asynchronous PDF-to-Office conversion job.
+
+**Required parameters:**
+
+- `engine` (string) — Engine ID obtained from `GET /castdoc/engines`
+- `file_id` (string) — File ID of the input PDF
+- `output_format` (string: `"docx"`, `"xlsx"`, or `"pptx"`)
+
+**Request example:**
+
+```json
+{
+  "engine": "ki/cast",
+  "file_id": "ako5rgx309ehwlbqprs8s2xxnsp0y85q",
+  "output_format": "docx"
+}
+```
+
+### Get CastDoc job status
+
+```
+GET /castdoc/jobs/{job_id}
+```
+
+Returns the current status. When `status` is `completed`, download the converted document via `GET /files/{output_file_id}/content`.
+
+### List CastDoc job history
+
+```
+GET /castdoc/jobs
+```
+
+Returns the user's CastDoc job history.
+
+---
+
+## ExtractDoc API
+
+ExtractDoc pulls plain text from documents in reading order. Designed as a preprocessing step for StructFlow and other downstream AI pipelines. No AI billing, no language settings, no parameters to tune.
+
+### List available engines
+
+```
+GET /extractdoc/engines
+```
+
+Returns the list of extraction engines. Public — no authentication required.
+
+The `ki/extract` engine supports input from PDF, DOCX, XLSX, and PPTX, with output as either `text` (plain text) or `jsonl` (a single-line JSON object compatible with StructFlow's `file_id` input).
+
+### Create an ExtractDoc job
+
+```
+POST /extractdoc/jobs
+```
+
+Enqueues an asynchronous text extraction job. Supported input formats: PDF, DOCX, XLSX, PPTX. The input format is automatically detected from the uploaded file.
+
+**Required parameters:**
+
+- `engine` (string) — Engine ID obtained from `GET /extractdoc/engines`
+- `file_id` (string) — File ID of the input file
+- `output_format` (string: `"text"` or `"jsonl"`) — Use `text` for plain text, or `jsonl` for direct StructFlow chaining
+
+**Request example:**
+
+```json
+{
+  "engine": "ki/extract",
+  "file_id": "ako5rgx309ehwlbqprs8s2xxnsp0y85q",
+  "output_format": "jsonl"
+}
+```
+
+### Get ExtractDoc job status
+
+```
+GET /extractdoc/jobs/{job_id}
+```
+
+Returns the current status. When `status` is `completed`, download the extracted output via `GET /files/{output_file_id}/content`.
+
+### List ExtractDoc job history
+
+```
+GET /extractdoc/jobs
+```
+
+Returns the user's ExtractDoc job history.
+
+---
+
+## MCP Server
+
+LDX hub provides an MCP (Model Context Protocol) endpoint at `POST /mcp` for AI tool integration (e.g., Claude Desktop, Cursor, and other MCP-compatible clients).
+
+All 5 services (StructFlow, RefineLoop, RenderOCR, CastDoc, ExtractDoc) — along with the Files and Uploads endpoints — are exposed as callable tools. Unlike the public metadata endpoints, **all operations via the MCP server require authentication**, including the model and engine listings.
+
+See the [MCP Setup Guide](/mcp-setup) for configuration details.
