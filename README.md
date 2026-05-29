@@ -10,7 +10,7 @@ Reproducible evidence that **retrieval-aware prompt design** — not Q&A convers
 | `naive_facts` | Q&A from a generic prompt | **75%** |
 | `best_facts` | Q&A from a retrieval-aware prompt | **92%** |
 
-Three knowledge bases, same source document, same embedding model, same chatbot LLM, same questions, three independent runs. Naive Q&A conversion gives you **+3 pt over raw markdown — operationally negligible** (per-question wins and losses cancel out, see [results/summary.md](results/summary.md)). The real gain (**+17 pt over naive, +20 pt over raw markdown**) comes from five prompt design rules. Documented in [prompt_engineering.md](prompt_engineering.md).
+Three knowledge bases, same source document, same embedding model, same chatbot LLM, same questions, three independent runs. Naive Q&A conversion gives you **+3 pt over raw markdown — but that's run variance, not a retrieval gain**: the genuine fixes and breaks cancel exactly (Q2/Q6 fixed, Q4/Q12 broken), and the residual +3 pt traces to a single question where the raw-markdown baseline happened to wobble on one run (see [results/summary.md](results/summary.md)). The real gain (**+17 pt over naive, +20 pt over raw markdown**) comes from the prompt design (chiefly Rules 4–5). Documented in [prompt_engineering.md](prompt_engineering.md).
 
 Full numbers and per-question breakdown: [results/summary.md](results/summary.md).
 
@@ -47,6 +47,8 @@ What separates `best_facts` (92%) from `naive_facts` (75%):
 3. **Exact preservation of technical identifiers** — API names, endpoint paths, parameter names, enum values stay verbatim
 4. **Service-specific facts for cross-category information** — when a section discusses statuses, errors, or behaviors tied to a specific service, generate a service-scoped fact with the service name in both question and answer (this is what resolves Q12; Q4 is resolved by Rule 5)
 5. **Deliberate keyword design** — 3–7 short terms per fact (service names, parameters, concepts)
+
+*In this validation, Rules 4 and 5 produced the entire +17 pt gain over naive (Q12 and Q4 respectively); Rules 1–3 measured zero net contribution because the Stage 2 model already satisfied them at temperature 0. They are robustness insurance for when the model, temperature, or input changes — see [prompt_engineering.md](prompt_engineering.md) for the full attribution.*
 
 Each rule is explained, with examples and the failure mode it prevents, in [prompt_engineering.md](prompt_engineering.md).
 

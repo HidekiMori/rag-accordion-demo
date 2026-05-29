@@ -20,7 +20,7 @@ The questions are in English (matching the source document language and the dev.
 
 **Probes:** retrieval of a specific numeric default buried in a long parameter list.
 **Expected:** "6" (from "`max_revisions` (integer, 1–10, default `6`)" in the RefineLoop API section).
-**Observed:** `mdx_direct` ❌❌❌ (paragraph chunk gets crowded out of top-3), `best_facts` ✅✅✅ (the optional-parameters fact survives), `naive_facts` ✅✅✅ — Gemini 3.5 Flash at temperature 0 preserves the literal `max_revisions ... default 6` even without an explicit identifier-preservation rule, because the source phrasing is short and copy-friendly. This is one of the two questions where naive's gains roughly cancel its losses (see Q4, Q12).
+**Observed:** `mdx_direct` ❌❌❌ (paragraph chunk gets crowded out of top-3), `best_facts` ✅✅✅ (the optional-parameters fact survives), `naive_facts` ✅✅✅ — Gemini 3.5 Flash at temperature 0 preserves the literal `max_revisions ... default 6` even without an explicit identifier-preservation rule, because the source phrasing is short and copy-friendly. This is one of the two genuine fixes (with Q6) that naive's two breaks (Q4, Q12) cancel out exactly at the instance level — see the "Why naive Q&A is a wash" section of [results/summary.md](results/summary.md).
 
 ## Q3 — Out-of-scope (no information)
 

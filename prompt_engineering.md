@@ -1,10 +1,12 @@
 # Prompt Engineering for Retrieval-Aware Q&A
 
-The accordion pattern (segment → extract → flatten) is a mechanism. It produces 1-line-per-fact JSONL from any document — markdown, HTML, plain text, or extracted text from PDF/DOCX/XLSX/PPTX. But the mechanism is **neutral**: pair it with a generic Stage 2 prompt and the retrieval performance is operationally indistinguishable from raw chunking ([results/summary.md](results/summary.md) shows `mdx_direct` at 72% and `naive_facts` at 75% — a +3 pt difference that doesn't survive the question-by-question breakdown, where naive *fixes* two questions and *breaks* two others).
+The accordion pattern (segment → extract → flatten) is a mechanism. It produces 1-line-per-fact JSONL from any document — markdown, HTML, plain text, or extracted text from PDF/DOCX/XLSX/PPTX. But the mechanism is **neutral**: pair it with a generic Stage 2 prompt and the retrieval performance is operationally indistinguishable from raw chunking ([results/summary.md](results/summary.md) shows `mdx_direct` at 72% and `naive_facts` at 75% — naive *fixes* two questions and *breaks* two others, which cancel exactly, and the residual +3 pt is run variance on a single question, not a retrieval gain).
 
 What turns the mechanism into a **+17 pt lift over naive Q&A** (and **+20 pt over raw markdown**) is **prompt design**.
 
 This document is about the five rules in [`prompts/stage2_best.md`](prompts/stage2_best.md) — what each rule does, why it works, and what fails when it is missing. The contrast comes from a real comparison: same document, same Stage 2 LLM (Gemini 3.5 Flash), same embedding (`text-embedding-3-large`), same retrieval (Hybrid Search Weighted Score 0.7/0.3), same chatbot LLM (GPT-5.5). Only the Stage 2 prompt differs.
+
+**A note on attribution.** In *this* validation, the entire +17 pt best-vs-naive gain is produced by **Rule 4** (which fixes Q12) and **Rule 5** (which fixes Q4) — each worth +3 instances, +6 total. Rules 1–3 measured **zero net contribution**, because Gemini 3.5 Flash at temperature 0 already satisfied them on this input (it kept facts self-contained, phrased them as questions, and preserved identifiers without being told to). They are documented here not because they moved the needle on these 12 questions, but because they are the rules that stop the needle from moving the *wrong* way when the model, the temperature, or the source document changes. Rules 4 and 5 are the ones that demonstrably mattered here; Rules 1–3 are robustness insurance.
 
 ## The five rules
 
@@ -56,7 +58,7 @@ Self-contained: it names every status value and what each means in one fact. Ret
 }
 ```
 
-That single fact resolves Q2 because the literal tokens `max_revisions` and `6` are both present and indexed. `naive_facts` also produced a fact containing both tokens (its question framing is *"What does the 'max_revisions' parameter control in a RefineLoop job?"* — different angle, same identifiers), so Q2 happens to succeed in `naive_facts` too. The reason is that Gemini 3.5 Flash at temperature 0 tends to copy short identifier strings verbatim even without an explicit rule. Rule 3's effect becomes visible on harder cases where multiple identifiers need to co-occur — see Q12 in the next section.
+That single fact resolves Q2 because the literal tokens `max_revisions` and `6` are both present and indexed. `naive_facts` also produced a fact containing both tokens (its question framing is *"What does the 'max_revisions' parameter control in a RefineLoop job?"* — different angle, same identifiers), so Q2 happens to succeed in `naive_facts` too. The reason is that Gemini 3.5 Flash at temperature 0 tends to copy short identifier strings verbatim even without an explicit rule. Rule 3 *would* become load-bearing if the model paraphrased identifiers — but at temperature 0 on this input it didn't, so on these 12 questions Rule 3 is insurance rather than the decisive factor. (Q12, the hardest identifier case, is driven by Rule 4's service-scoping, not Rule 3 — see the next section.)
 
 ### Rule 4 — Service-specific facts for cross-category information
 
@@ -120,7 +122,7 @@ The chatbot's answer is full and warns about partial failures. ✅✅✅ across 
 
 **`mdx_direct` retrieves:** the Errors-section paragraph happens to land in the same chunk as some StructFlow references, so the chatbot can stitch the answer together. ✅✅✅ across 3 runs — but this is incidental, not by design.
 
-The structural difference: Rule 4 forced Stage 2 to generate a service-scoped fact (`StructFlow` named in both question and answer), and Rule 3 kept all the identifiers (`summary.failed_count`, `results[].status`, `completed`) verbatim and indexed. Drop either rule and the question becomes unsolvable from the Q&A KB. This is what produces the +17 pt structural gap between `best_facts` and `naive_facts`.
+The structural difference: Rule 4 forced Stage 2 to generate a service-scoped fact (`StructFlow` named in both question and answer). The identifiers (`summary.failed_count`, `results[].status`, `completed`) stay verbatim too — but at temperature 0 Gemini preserves them even without an explicit Rule 3, so the decisive factor here is Rule 4's service-scoping, not identifier preservation. This is what resolves Q12 — one of the two questions behind the +17 pt gap between `best_facts` and `naive_facts` (the other is Q4, resolved by Rule 5; see the attribution note near the top).
 
 ## Applying these rules to your own document
 
@@ -132,6 +134,6 @@ When you adapt this pattern to a different document and a different domain, the 
 - [ ] **Service-scoped cross-cutting facts** — when your document has a generic "Errors" or "Limits" section, are the resulting facts tied back to the specific products/services they describe?
 - [ ] **Keyword density** — are the 3–7 keywords words users will literally type, not generic synonyms?
 
-If your domain has its own characteristic identifiers (CSS class names, model numbers, drug names, statute codes), Rule 3 is the biggest single lever. The retrieval system already knows how to match strings; the prompt's job is to make sure the strings stay strings.
+If your domain has its own characteristic identifiers (CSS class names, model numbers, drug names, statute codes), Rule 3 can become the biggest single lever. It was insurance rather than load-bearing in *this* validation only because Gemini at temperature 0 preserved identifiers on its own — with a more paraphrase-prone model, a higher temperature, or an identifier-dense corpus, it carries real weight. The retrieval system already knows how to match strings; the prompt's job is to make sure the strings stay strings.
 
 The full prompts used in the validation are in [`prompts/stage2_best.md`](prompts/stage2_best.md) (with all five rules) and [`prompts/stage2_naive.md`](prompts/stage2_naive.md) (without). Diffing them is the shortest possible summary of this document.

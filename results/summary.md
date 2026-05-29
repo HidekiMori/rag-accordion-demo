@@ -61,20 +61,23 @@ Full list and prose: [`../test_questions.md`](../test_questions.md).
 
 (See `mdx_direct/run_*.md`, `best_facts/run_*.md`, `naive_facts/run_*.md` for verbatim chatbot responses.)
 
-## Why naive Q&A is a wash (+3 pt cancels out per-question)
+## Why naive Q&A is a wash (+3 pt is run variance, not a retrieval gain)
 
-The +3 pt headline hides a *cancellation*: `naive_facts` fixes some questions and breaks others. At the aggregate level the gains and losses roughly offset, making the lift operationally negligible.
+The +3 pt headline hides a *cancellation*. `naive_facts` genuinely fixes two questions and breaks two others; the remaining difference is run noise on a third. Counting at the instance level (✅ per run, out of 3):
 
-| Question | `mdx_direct` | `naive_facts` | Change |
+| Question | `mdx_direct` | `naive_facts` | Instance change |
 |---|---|---|---|
-| Q2 (`max_revisions` default) | ❌ | ✅ | **+1 (fixed)** |
-| Q6 (is LDX hub free?) | ⚠️ | ✅ | **+1 (fixed)** |
-| Q4 (RenderOCR vs CastDoc) | ✅ | ⚠️ | **−1 (broken)** |
-| Q12 (`completed` for StructFlow) | ✅ | ⚠️/❌ | **−1 (broken)** |
+| Q2 (`max_revisions` default) | 0/3 | 3/3 | **+3 (genuine fix)** |
+| Q6 (is LDX hub free?) | 0/3 | 3/3 | **+3 (genuine fix)** |
+| Q4 (RenderOCR vs CastDoc) | 3/3 | 0/3 | **−3 (genuine break)** |
+| Q12 (`completed` for StructFlow) | 3/3 | 0/3 | **−3 (genuine break)** |
+| Q10 (scanned-JP-contracts workflow) | 2/3 | 3/3 | **+1 (mdx run variance)** |
 
-Net effect: ~0. If you Q&A-fy your docs with a generic prompt, you're not getting better retrieval — you're just **shuffling where the failures land**. That is the failure mode this experiment is designed to expose.
+The four genuine fix/break pairs (Q2, Q6, Q4, Q12) cancel **exactly** at the instance level: +3 +3 −3 −3 = 0. The entire +3 pt aggregate difference (naive 27/36 = 75% vs mdx 26/36 = 72%) comes from **Q10 alone** — where `mdx_direct` dropped to ⚠️ on Run 3 only (the ExtractDoc → StructFlow chain collapsed that single run) while `naive_facts` stayed ✅ across all three runs. That +1 instance is **mdx-side run variance, not a retrieval gain from Q&A conversion**.
 
-`best_facts` keeps all four ✅. The difference between `naive_facts` and `best_facts` is **the Stage 2 prompt**, nothing else — same Stage 1 output (53 sections), same LLM (Gemini 3.5 Flash), same chunking, same embeddings, same retrieval.
+In other words: naive Q&A conversion produces no genuine retrieval improvement here. It **shuffles where the failures land** (Q2/Q6 fixed, Q4/Q12 broken, net zero), and the headline +3 pt is run noise on Q10. That is the failure mode this experiment is designed to expose.
+
+`best_facts` keeps Q2, Q6, Q4, and Q12 all ✅. The difference between `naive_facts` and `best_facts` is **the Stage 2 prompt**, nothing else — same Stage 1 output (53 sections), same LLM (Gemini 3.5 Flash), same chunking, same embeddings, same retrieval.
 
 ## Where the gains and losses come from
 
